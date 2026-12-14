@@ -1,29 +1,117 @@
 
-{
-  "id": "./",
-  "name": "Phuket Smart Green Map",
-  "short_name": "Smart Green Map",
-  "description": "Smart Navigation and Environment Chalong Phuket",
-  "lang": "th",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F0F7F2",
-  "theme_color": "#073D2B",
-  "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Smart Green Map">
+<title>Phuket Smart Green Map</title>
+<link rel="manifest" href="./manifest.json">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf6f0;
+ color:#173c2c;
 }
-
+header{
+ background:#073d2b;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+}
+.logo{
+ width:100px;height:100px;
+ margin:auto;
+ border-radius:28px;
+ background:#d9f5e8;
+ display:grid;
+ place-items:center;
+ font-size:55px;
+}
+h1{font-size:23px}
+main{max-width:600px;margin:auto;padding:20px}
+.welcome,.card{
+ background:white;
+ border-radius:20px;
+ padding:20px;
+ margin-bottom:15px;
+ box-shadow:0 3px 15px #0001;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.card{text-align:center;padding:15px 8px}
+.card div{font-size:32px}
+.card h3{font-size:15px}
+.btn{
+ display:block;
+ background:#078052;
+ color:white;
+ text-decoration:none;
+ padding:17px;
+ text-align:center;
+ border-radius:14px;
+ font-weight:bold;
+ margin-top:15px;
+}
+footer{text-align:center;color:#718579;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">📍🌿</div>
+<h1>Phuket Smart Green Map</h1>
+<p>SMART NAVIGATION & ENVIRONMENT</p>
+<p>แผนที่นำทางและสิ่งแวดล้อมอัจฉริยะ</p>
+<p>CHALONG • PHUKET</p>
+</header>
+<main>
+<section class="welcome">
+<h2>ยินดีต้อนรับ 🌱</h2>
+<p>สำรวจเส้นทางและสิ่งแวดล้อมในตำบลฉลอง จังหวัดภูเก็ต</p>
+<a class="btn" href="https://sites.google.com/view/phuket-smart-green-map/full-page-embed">
+🗺️ เข้าสู่แผนที่
+</a>
+</section>
+<div class="grid">
+<div class="card">
+<div>🚗</div>
+<h3>การจราจร</h3>
+<p>ข้อมูลจำนวนรถ</p>
+</div>
+<div class="card">
+<div>🌫️</div>
+<h3>คุณภาพอากาศ</h3>
+<p>PM2.5 / PM10</p>
+</div>
+<div class="card">
+<div>🌡️</div>
+<h3>อุณหภูมิ</h3>
+<p>ข้อมูลสภาพอากาศ</p>
+</div>
+<div class="card">
+<div>🌿</div>
+<h3>สิ่งแวดล้อม</h3>
+<p>ข้อมูลพื้นที่ฉลอง</p>
+</div>
+</div>
+<footer>
+Phuket Smart Green Map<br>
+Chalong, Phuket, Thailand
+</footer>
+</main>
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./service-worker.js");
+ });
+}
+</script>
+</body>
+</html>
